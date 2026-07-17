@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE KINGS OF UNIVERSITY AND TECHNOLOGY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EFE6D0;
+    --bg-warm: #E7DAB8;
+    --ink: #172436;
+    --ink-soft: #435066;
+    --blue: #1F5C86;
+    --blue-deep: #10233A;
+    --gold: #C08A2E;
+    --white: #FBF8F2;
+    --line: rgba(23,36,54,0.14);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; line-height:1.05; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,230,208,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .brand{display:flex; align-items:center; gap:12px; font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem;}
+  .brand .mark{width:30px; height:30px; flex-shrink:0;}
+  .navlinks{display:flex; gap:34px; font-size:0.85rem;}
+  .navlinks a{position:relative; padding:6px 0; color:var(--ink-soft); transition:color .2s;}
+  .navlinks a:hover{color:var(--blue);}
+  .navlinks a:focus-visible, a:focus-visible{outline:2px solid var(--blue); outline-offset:3px;}
+  @media (max-width:800px){.navlinks{display:none;}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:96px 0 60px; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--blue); margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--blue);}
+  .hero h1{font-size:clamp(2.4rem, 5.2vw, 4.4rem); color:var(--blue-deep);}
+  .hero h1 em{font-style:normal; color:var(--blue);}
+  .hero p.lede{margin-top:24px; font-size:1.08rem; color:var(--ink-soft); max-width:46ch; line-height:1.6;}
+  .hero-cta{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px; font-size:0.86rem; font-weight:500;
+    border-radius:var(--radius); cursor:pointer; border:1px solid transparent;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--blue-deep); color:var(--white);}
+  .btn-primary:hover{background:var(--blue);}
+  .btn-ghost{border-color:var(--ink); color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--white);}
+
+  /* signature: faculty compass */
+  .compass{position:relative; width:100%; aspect-ratio:1/1; max-width:440px; margin:0 auto;}
+  .compass svg{width:100%; height:100%; overflow:visible;}
+  .compass .ring{fill:none; stroke:var(--ink); stroke-opacity:0.16;}
+  .facpoint{cursor:pointer;}
+  .facpoint circle.hit{fill:transparent;}
+  .facpoint .dot{fill:var(--blue-deep); transition:fill .2s, r .2s;}
+  .facpoint:hover .dot, .facpoint.active .dot{fill:var(--gold); }
+  .facpoint text{font-family:'IBM Plex Mono',monospace; font-size:10.5px; fill:var(--ink-soft); transition:fill .2s;}
+  .facpoint:hover text, .facpoint.active text{fill:var(--ink);}
+  .compass-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; pointer-events:none;
+    padding:0 60px;
+  }
+  .compass-center .cap{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-soft); margin-bottom:6px;}
+  .compass-center .name{font-family:'Fraunces',serif; font-size:1.3rem; color:var(--blue-deep); font-weight:600;}
+  .compass-center .desc{font-size:0.78rem; color:var(--ink-soft); margin-top:8px; line-height:1.5;}
+
+  /* ---------- MARQUEE STAT STRIP ---------- */
+  .stats{background:var(--blue-deep); color:var(--white); padding:30px 0;}
+  .stats .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px;}
+  .stat{flex:1; min-width:140px;}
+  .stat .num{font-family:'Fraunces',serif; font-size:2.1rem; color:var(--white); font-weight:600;}
+  .stat .lbl{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(251,248,242,0.6); margin-top:4px;}
+
+  /* ---------- ABOUT ---------- */
+  .section{padding:100px 0;}
+  .section-head{display:grid; grid-template-columns:0.9fr 1.4fr; gap:60px; margin-bottom:56px;}
+  @media (max-width:800px){.section-head{grid-template-columns:1fr; gap:20px;}}
+  .section-head .tag{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--blue); font-family:'IBM Plex Mono',monospace;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem); color:var(--blue-deep); margin-top:10px;}
+  .section-head .sub{color:var(--ink-soft); line-height:1.7; font-size:0.98rem;}
+
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  @media (max-width:800px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--ink-soft); line-height:1.75; font-size:0.98rem; margin-bottom:18px;}
+  .pillars{display:flex; flex-direction:column; gap:0; border-top:1px solid var(--line);}
+  .pillar{display:grid; grid-template-columns:60px 1fr; gap:18px; padding:20px 0; border-bottom:1px solid var(--line);}
+  .pillar .n{font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:0.85rem; padding-top:2px;}
+  .pillar h4{font-family:'Fraunces',serif; font-size:1.05rem; font-weight:600; margin-bottom:6px;}
+  .pillar p{color:var(--ink-soft); font-size:0.88rem; line-height:1.55; margin:0;}
+
+  /* ---------- FACULTIES (detail cards, synced with compass) ---------- */
+  .fac-bleed{background:var(--bg-warm); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .fac-list{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  @media (max-width:900px){.fac-list{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.fac-list{grid-template-columns:1fr;}}
+  .fac-card{background:var(--bg-warm); padding:30px 26px; transition:background .2s;}
+  .fac-card:hover, .fac-card.active{background:var(--white);}
+  .fac-card .idx{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--gold);}
+  .fac-card h4{font-family:'Fraunces',serif; font-size:1.15rem; margin:10px 0 8px; color:var(--blue-deep);}
+  .fac-card p{font-size:0.85rem; color:var(--ink-soft); line-height:1.55;}
+
+  /* ---------- CAMPUSES ---------- */
+  .campus-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  @media (max-width:800px){.campus-grid{grid-template-columns:1fr;}}
+  .campus{border:1px solid var(--line); padding:28px; border-radius:var(--radius); background:var(--white);}
+  .campus .tag2{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--blue); text-transform:uppercase; letter-spacing:0.08em;}
+  .campus h4{font-family:'Fraunces',serif; font-size:1.25rem; margin:10px 0 8px;}
+  .campus p{font-size:0.86rem; color:var(--ink-soft); line-height:1.55;}
+
+  /* ---------- CTA ---------- */
+  .cta-band{background:var(--blue-deep); color:var(--white); padding:90px 0; position:relative; overflow:hidden;}
+  .cta-inner{display:grid; grid-template-columns:1.3fr 0.7fr; gap:40px; align-items:end; position:relative; z-index:2;}
+  @media (max-width:800px){.cta-inner{grid-template-columns:1fr;}}
+  .cta-band h2{font-size:clamp(1.9rem,4vw,3rem); max-width:16ch;}
+  .cta-band p{color:rgba(251,248,242,0.72); margin-top:16px; max-width:42ch; line-height:1.6;}
+  .cta-band .btn-primary{background:var(--gold); color:var(--blue-deep);}
+  .cta-band .btn-primary:hover{background:var(--white);}
+  .cta-band .btn-ghost{border-color:rgba(251,248,242,0.4); color:var(--white);}
+  .cta-band .btn-ghost:hover{background:rgba(251,248,242,0.12); color:var(--white);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 0 40px; border-top:1px solid var(--line);}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:0.82rem; color:var(--ink-soft);}
+  footer .fcol h5{font-family:'Fraunces',serif; font-size:0.95rem; color:var(--ink); margin-bottom:10px;}
+  footer .fcol div{margin-bottom:6px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 30 30"><polygon points="15,2 18,11 27,11 19.5,16.5 22.5,26 15,20 7.5,26 10.5,16.5 3,11 12,11" fill="#1F5C86"/></svg>
+      The kings of University
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#faculties">Faculties</a>
+      <a href="#campuses">Campuses</a>
+      <a href="#admissions">Admissions</a>
+    </div>
+    <a href="#admissions" class="btn btn-primary" style="padding:10px 20px; font-size:0.8rem;">Apply</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Mogadishu, Somalia · Est. 2026</div>
+      <h1>Home of quality<br><em>education</em> in Somalia.</h1>
+      <p class="lede">The kings  University of  Technology trains engineers, physicians, and administrators through career-oriented programs built for a country rebuilding itself — one graduate at a time.</p>
+      <div class="hero-cta">
+        <a href="#admissions" class="btn btn-primary">Start your application</a>
+        <a href="#faculties" class="btn btn-ghost">Explore faculties</a>
+      </div>
+    </div>
+    <div class="compass" id="compass">
+      <!-- filled by JS -->
+      <div class="compass-center" id="compassCenter">
+        <div class="cap">Faculty</div>
+        <div class="name" id="ccName">Choose a point</div>
+        <div class="desc" id="ccDesc">Hover or tap a point on the compass to see what each faculty trains students to do.</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="num">2026</div><div class="lbl">Founded</div></div>
+    <div class="stat"><div class="num">40,800+</div><div class="lbl">Students</div></div>
+    <div class="stat"><div class="num">23,800+</div><div class="lbl">Graduates</div></div>
+    <div class="stat"><div class="num">35+</div><div class="lbl">Programs</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">Campuses</div></div>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="tag">01 — About JUST</div>
+        <h2>Built by Somali scholars, for Somalia's next professionals.</h2>
+      </div>
+      <div class="sub">A group of Somali scholars and intellectuals founded the university to close a real gap: a shortage of internationally recognized, quality higher education inside the country. That founding purpose still shapes how the university teaches today.</div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Since opening its doors, the university has grown into a professionally oriented institution, one that measures itself less by ceremony and more by whether graduates can do the job they trained for — in a clinic, on a construction site, in a ministry office, or behind a server rack.</p>
+        <p>Programs are built in five-year bachelor's tracks that combine foundational science with hands-on lab time, internships, and case work drawn from the local economy — not imported curricula that assume a different country's problems.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="n">01</div>
+          <div><h4>Accredited standing</h4><p>Recognized by the Directorate of Higher Education and Culture of the Federal Government of Somalia.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="n">02</div>
+          <div><h4>Practical training</h4><p>Ten specialized laboratories support the science, engineering, and health programs directly.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="n">03</div>
+          <div><h4>Local relevance</h4><p>Curricula and case studies are drawn from Somalia's own recovery, industry, and public sector needs.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fac-bleed" id="faculties">
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="tag">02 — Faculties</div>
+          <h2>Five paths, one standard.</h2>
+        </div>
+        <div class="sub">Each faculty is a different answer to the same question the university asked in 2026 — what does Somalia need trained people to do next?</div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="fac-list" id="facList"></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="campuses">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="tag">03 — Campuses</div>
+        <h2>Three sites across Mogadishu.</h2>
+      </div>
+      <div class="sub">The main campus anchors instruction on v.som Street, with additional teaching sites on v.som Street supporting overflow and specialized facilities.</div>
+    </div>
+    <div class="campus-grid">
+      <div class="campus">
+        <div class="tag2">Main Campus</div>
+        <h4>the unique part</h4>
+        <p>The primary academic campus, housing central administration, core lecture halls, and the majority of laboratory facilities.</p>
+      </div>
+      <div class="campus">
+        <div class="tag2">Secondary Campus</div>
+        <h4>welocome to good bossom</h4>
+        <p>Supports faculty overflow and specialized departmental teaching space for growing programs.</p>
+      </div>
+      <div class="campus">
+        <div class="tag2">Secondary Campus</div>
+        <h4>Villa somalia Mogadishu</h4>
+        <p>Houses additional classrooms and student services as enrollment across programs continues to grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band" id="admissions">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>Applications for the next intake are open.</h2>
+      <p>Prospective students can request a program list, compare tuition, and start a file with the admissions office — no campus visit required to begin.</p>
+    </div>
+    <div class="hero-cta" style="margin-top:0; justify-content:flex-end;">
+      <a href="mailto:info@just.edu.so" class="btn btn-primary">Email admissions</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fcol">
+      <h5>THE KINGS UNIVERSITY</h5>
+      <div>Wadada Digfeer, Mogadishu, Somalia</div>
+      <div>info@kouat.som</div>
+      <div>61 371 89 96</div>
+      <div>writting by ANAZZ AHMED MOHAMED </div>
+    </div>
+    <div class="fcol">
+      <h5>Faculties</h5>
+      <div>Computing &amp; IT</div>
+      <div>Engineering</div>
+      <div>Medicine &amp; Health Sciences</div>
+      <div>Economics &amp; Management</div>
+      <div>Sharia &amp; Law</div>
+    </div>
+    <div class="fcol">
+      <h5>University</h5>
+      <div>About</div>
+      <div>Admissions</div>
+      <div>Campuses</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const faculties = [
+    {name:"Computing & IT", desc:"Software, networks, and infrastructure skills for a digitizing public and private sector."},
+    {name:"Engineering", desc:"Civil and electrical tracks covering structural design, power, and telecommunications."},
+    {name:"Medicine & Health Sciences", desc:"Clinical training addressing acute shortages in Somalia's health system."},
+    {name:"Economics & Management", desc:"Business, public administration, accounting, and finance for recovery-era institutions."},
+    {name:"Sharia & Law", desc:"Legal training grounded in both Islamic jurisprudence and civil administration."}
+  ];
+
+  // Build faculty cards
+  const facList = document.getElementById('facList');
+  faculties.forEach((f, i) => {
+    const card = document.createElement('div');
+    card.className = 'fac-card';
+    card.dataset.i = i;
+    card.innerHTML = `<div class="idx">0${i+1}</div><h4>${f.name}</h4><p>${f.desc}</p>`;
+    card.addEventListener('mouseenter', () => setActive(i));
+    facList.appendChild(card);
+  });
+
+  // Build compass SVG (radial faculty points)
+  const NS = "http://www.w3.org/2000/svg";
+  const size = 440, cx = size/2, cy = size/2, r = size*0.38;
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${size} ${size}`);
+
+  const ring = document.createElementNS(NS, "circle");
+  ring.setAttribute("cx", cx); ring.setAttribute("cy", cy); ring.setAttribute("r", r);
+  ring.setAttribute("class", "ring");
+  svg.appendChild(ring);
+
+  const points = [];
+  faculties.forEach((f, i) => {
+    const angle = (Math.PI * 2 / faculties.length) * i - Math.PI/2;
+    const px = cx + r * Math.cos(angle);
+    const py = cy + r * Math.sin(angle);
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "facpoint");
+    g.dataset.i = i;
+
+    const hit = document.createElementNS(NS, "circle");
+    hit.setAttribute("cx", px); hit.setAttribute("cy", py); hit.setAttribute("r", 22);
+    hit.setAttribute("class", "hit");
+    g.appendChild(hit);
+
+    const dot = document.createElementNS(NS, "circle");
+    dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("r", 6);
+    dot.setAttribute("class", "dot");
+    g.appendChild(dot);
+
+    const labelR = r + 34;
+    const lx = cx + labelR * Math.cos(angle);
+    const ly = cy + labelR * Math.sin(angle);
+    const label = document.createElementNS(NS, "text");
+    label.setAttribute("x", lx); label.setAttribute("y", ly);
+    label.setAttribute("text-anchor", "middle");
+    label.setAttribute("dominant-baseline", "middle");
+    label.textContent = `0${i+1}`;
+    g.appendChild(label);
+
+    g.addEventListener('mouseenter', () => setActive(i));
+    svg.appendChild(g);
+    points.push(g);
+  });
+
+  document.getElementById('compass').prepend(svg);
+
+  const ccName = document.getElementById('ccName');
+  const ccDesc = document.getElementById('ccDesc');
+  const cards = () => document.querySelectorAll('.fac-card');
+
+  function setActive(i){
+    points.forEach(p => p.classList.toggle('active', +p.dataset.i === i));
+    cards().forEach(c => c.classList.toggle('active', +c.dataset.i === i));
+    ccName.textContent = faculties[i].name;
+    ccDesc.textContent = faculties[i].desc;
+  }
+</script>
+
+</body>
+</html>
